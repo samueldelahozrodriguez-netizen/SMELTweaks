@@ -1,0 +1,16 @@
+global using System.Collections.ObjectModel;
+global using System.ComponentModel;
+global using System.Diagnostics;
+global using System.Runtime.CompilerServices;
+global using System.Runtime.InteropServices;
+global using System.ServiceProcess;
+global using System.Text;
+global using System.Text.Json;
+global using System.Text.RegularExpressions;
+global using System.Windows.Input;
+global using Microsoft.Win32;
+global using SMELTweaks.Core;
+global using SMELTweaks.Models;
+global using SMELTweaks.Services;
+global using SMELTweaks.Tweaks;
+global using SMELTweaks.ViewModels;

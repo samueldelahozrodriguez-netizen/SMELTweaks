@@ -1,0 +1,58 @@
+<UserControl x:Class="SMELTweaks.Views.TweakPageView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:core="clr-namespace:SMELTweaks.Core" xmlns:vm="clr-namespace:SMELTweaks.ViewModels" xmlns:v="clr-namespace:SMELTweaks.Views" Style="{StaticResource Page}">
+  <UserControl.Resources>
+    <DataTemplate DataType="{x:Type vm:TweakVM}">
+      <Border Style="{StaticResource Card}" Margin="0,0,0,10" Padding="16,12" Opacity="{Binding CardOpacity}">
+        <StackPanel>
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <StackPanel>
+              <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"/>
+              <TextBlock Text="{Binding StateText}" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,2,0,0"/>
+            </StackPanel>
+            <Border Grid.Column="1" Style="{StaticResource Pill}"><TextBlock Text="{Binding RiskText}" Style="{StaticResource PillText}"/></Border>
+            <Button Grid.Column="2" Style="{StaticResource SwitchBtn}" Command="{Binding ToggleCommand}"/>
+            <ToggleButton Grid.Column="3" Style="{StaticResource ChevronBtn}" Margin="6,0,0,0" IsChecked="{Binding IsExpanded, Mode=TwoWay}"/>
+          </Grid>
+          <StackPanel x:Name="Details" Visibility="Collapsed" Margin="0,10,0,0">
+            <TextBlock Text="{Binding Description}" TextWrapping="Wrap" Foreground="{StaticResource TextBrush}"/>
+            <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}">
+              <Run Text="{Binding [expected], Source={x:Static core:Loc.I}, Mode=OneWay}" FontWeight="SemiBold"/><Run Text=": "/><Run Text="{Binding Expected, Mode=OneWay}"/>
+            </TextBlock>
+            <TextBlock Text="{Binding [reboot], Source={x:Static core:Loc.I}}" Foreground="{StaticResource AmberBrush}" Margin="0,6,0,0" FontSize="11">
+              <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding NeedsReboot}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
+            </TextBlock>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+      <DataTemplate.Triggers>
+        <DataTrigger Binding="{Binding IsExpanded}" Value="True">
+          <Setter TargetName="Details" Property="Visibility" Value="Visible"/>
+          <DataTrigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Details" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.2"/></Storyboard></BeginStoryboard></DataTrigger.EnterActions>
+        </DataTrigger>
+      </DataTemplate.Triggers>
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:StartupItemVM}">
+      <Border Style="{StaticResource Card}" Margin="0,0,0,8" Padding="16,10">
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <StackPanel>
+            <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+            <TextBlock Text="{Binding Command}" Foreground="{StaticResource MutedBrush}" FontSize="11" TextTrimming="CharacterEllipsis" MaxWidth="650" HorizontalAlignment="Left"/>
+          </StackPanel>
+          <Button Grid.Column="1" Style="{StaticResource SwitchBtn}" Command="{Binding ToggleCommand}"/>
+        </Grid>
+      </Border>
+    </DataTemplate>
+  </UserControl.Resources>
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="28,20,28,24">
+      <TextBlock Text="{Binding Title}" FontSize="26" FontWeight="SemiBold"/>
+      <TextBlock Text="{Binding Subtitle}" Foreground="{StaticResource MutedBrush}" Margin="0,4,0,16"/>
+      <ItemsControl ItemsSource="{Binding Items}"/>
+      <StackPanel Visibility="{Binding HasStartup, Converter={StaticResource B2V}}" Margin="0,14,0,0">
+        <TextBlock Text="{Binding StartupTitle}" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10"/>
+        <ItemsControl ItemsSource="{Binding Startup}"/>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

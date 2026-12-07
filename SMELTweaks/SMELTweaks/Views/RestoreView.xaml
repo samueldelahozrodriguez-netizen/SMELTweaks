@@ -1,0 +1,38 @@
+<UserControl x:Class="SMELTweaks.Views.RestoreView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:core="clr-namespace:SMELTweaks.Core" xmlns:vm="clr-namespace:SMELTweaks.ViewModels" Style="{StaticResource Page}">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="28,20,28,24">
+      <TextBlock Text="{Binding Title}" FontSize="26" FontWeight="SemiBold"/>
+      <TextBlock Text="{Binding Subtitle}" Foreground="{StaticResource MutedBrush}" Margin="0,4,0,16"/>
+      <Border Style="{StaticResource Card}" Padding="20">
+        <StackPanel>
+          <TextBlock Text="{Binding SavedCount}" FontWeight="SemiBold" Margin="0,0,0,14"/>
+          <WrapPanel>
+            <Button Style="{StaticResource Btn}" Command="{Binding RestoreAllCommand}" Content="{Binding [restore_all], Source={x:Static core:Loc.I}}"/>
+            <Button Style="{StaticResource Btn}" Command="{Binding OpenBackupsCommand}" Content="{Binding [open_backups], Source={x:Static core:Loc.I}}"/>
+            <Button Style="{StaticResource Btn}" Command="{Binding OpenSysRestoreCommand}" Content="{Binding [open_sysrestore], Source={x:Static core:Loc.I}}"/>
+          </WrapPanel>
+          <WrapPanel Margin="0,10,0,0">
+            <Button Style="{StaticResource Btn}" Command="{Binding CleanTempCommand}" Content="{Binding TempBtn}"/>
+            <Button Style="{StaticResource Btn}" Command="{Binding RemoveTracesCommand}" Content="{Binding TracesBtn}"/>
+          </WrapPanel>
+          <TextBlock Text="{Binding TempResult}" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" Margin="0,10,0,0"/>
+        </StackPanel>
+      </Border>
+      <TextBlock Text="{Binding EmptyText}" Foreground="{StaticResource MutedBrush}" Margin="0,16,0,0" Visibility="{Binding IsEmpty, Converter={StaticResource B2V}}"/>
+      <ItemsControl ItemsSource="{Binding Changes}" Margin="0,14,0,0">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Border Style="{StaticResource Card}" Margin="0,0,0,8" Padding="16,10">
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                <Border Grid.Column="1" Style="{StaticResource Pill}"><TextBlock Text="{Binding RiskText}" Style="{StaticResource PillText}"/></Border>
+                <Button Grid.Column="2" Style="{StaticResource Btn}" Margin="0" Command="{Binding DataContext.RevertOneCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}" Content="{Binding [revert], Source={x:Static core:Loc.I}}"/>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

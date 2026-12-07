@@ -1,0 +1,118 @@
+<Window x:Class="SMELTweaks.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:core="clr-namespace:SMELTweaks.Core"
+        xmlns:vm="clr-namespace:SMELTweaks.ViewModels"
+        xmlns:v="clr-namespace:SMELTweaks.Views"
+        Title="SMEL Tweaks" Width="1180" Height="760" MinWidth="960" MinHeight="600"
+        WindowStyle="None" Background="{StaticResource BgBrush}" Foreground="{StaticResource TextBrush}"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13" UseLayoutRounding="True">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="44" ResizeBorderThickness="6" GlassFrameThickness="1" CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:DashboardVM}"><v:DashboardView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:TweakPageVM}"><v:TweakPageView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CleanupVM}"><v:CleanupView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:RestoreVM}"><v:RestoreView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SettingsVM}"><v:SettingsView/></DataTemplate>
+    </Window.Resources>
+
+    <Grid x:Name="Root">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="44"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Title bar -->
+        <Grid Grid.Row="0" Background="#080A14">
+            <StackPanel Orientation="Horizontal" Margin="16,0" VerticalAlignment="Center">
+                <Border Width="22" Height="22" CornerRadius="7" Background="{DynamicResource AccentGrad}" Margin="0,0,10,0">
+                    <TextBlock Text="&#xE945;" FontFamily="{StaticResource IconFont}" Foreground="White" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <TextBlock Text="SMEL Tweaks" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AccentGrad}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Style="{StaticResource CaptionBtn}" Content="&#xE921;" Click="Min_Click"/>
+                <Button x:Name="MaxBtn" Style="{StaticResource CaptionBtn}" Content="&#xE922;" Click="Max_Click"/>
+                <Button Style="{StaticResource CloseBtn}" Content="&#xE8BB;" Click="Close_Click"/>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="228"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Sidebar -->
+            <Border Grid.Column="0" Background="{StaticResource SidebarBrush}" BorderBrush="{StaticResource CardBorder}" BorderThickness="0,0,1,0">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <StackPanel Margin="0,14,0,0">
+                        <RadioButton GroupName="nav" Style="{StaticResource NavBtn}" Tag="&#xE80F;" IsChecked="True" Command="{Binding NavCommand}" CommandParameter="home" Content="{Binding [home], Source={x:Static core:Loc.I}}"/>
+                        <RadioButton GroupName="nav" Style="{StaticResource NavBtn}" Tag="&#xE765;" Command="{Binding NavCommand}" CommandParameter="input" Content="{Binding [input], Source={x:Static core:Loc.I}}"/>
+                        <RadioButton GroupName="nav" Style="{StaticResource NavBtn}" Tag="&#xE7E8;" Command="{Binding NavCommand}" CommandParameter="power" Content="{Binding [power], Source={x:Static core:Loc.I}}"/>
+                        <RadioButton GroupName="nav" Style="{StaticResource NavBtn}" Tag="&#xE774;" Command="{Binding NavCommand}" CommandParameter="network" Content="{Binding [network], Source={x:Static core:Loc.I}}"/>
+                        <RadioButton GroupName="nav" Style="{StaticResource NavBtn}" Tag="&#xE9D9;" Command="{Binding NavCommand}" CommandParameter="services" Content="{Binding [services], Source={x:Static core:Loc.I}}"/>
+                        <RadioButton GroupName="nav" Style="{StaticResource NavBtn}" Tag="&#xE74D;" Command="{Binding NavCommand}" CommandParameter="cleanup" Content="{Binding [cleanup], Source={x:Static core:Loc.I}}"/>
+                        <RadioButton GroupName="nav" Style="{StaticResource NavBtn}" Tag="&#xE7B3;" Command="{Binding NavCommand}" CommandParameter="visuals" Content="{Binding [visuals], Source={x:Static core:Loc.I}}"/>
+                        <RadioButton GroupName="nav" Style="{StaticResource NavBtn}" Tag="&#xE777;" Command="{Binding NavCommand}" CommandParameter="restore" Content="{Binding [restore], Source={x:Static core:Loc.I}}"/>
+                        <RadioButton GroupName="nav" Style="{StaticResource NavBtn}" Tag="&#xE713;" Command="{Binding NavCommand}" CommandParameter="settings" Content="{Binding [settings], Source={x:Static core:Loc.I}}"/>
+                    </StackPanel>
+                    <Button Grid.Row="1" Style="{StaticResource Btn}" Margin="16,0,16,16" Command="{Binding RestoreAllCommand}" Content="{Binding [restore_all], Source={x:Static core:Loc.I}}"/>
+                </Grid>
+            </Border>
+
+            <!-- Content + log -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                <ContentControl Grid.Row="0" Content="{Binding Current}"/>
+                <Border Grid.Row="1" Background="#0C0F1E" BorderBrush="{StaticResource CardBorder}" BorderThickness="0,1,0,0">
+                    <DockPanel>
+                        <ToggleButton DockPanel.Dock="Top" Style="{StaticResource LogHeader}" IsChecked="{Binding LogOpen, Mode=TwoWay}" Content="{Binding [log], Source={x:Static core:Loc.I}}"/>
+                        <ScrollViewer x:Name="LogScroll" MaxHeight="150" VerticalScrollBarVisibility="Auto" Visibility="{Binding LogOpen, Converter={StaticResource B2V}}">
+                            <ItemsControl ItemsSource="{Binding Log}" Margin="16,0,16,8">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding Time}" Foreground="#5A6285" FontFamily="Consolas" Margin="0,1,10,1"/>
+                                            <TextBlock Text="{Binding Message}" FontFamily="Consolas" TextWrapping="Wrap" MaxWidth="820">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Level}" Value="Ok"><Setter Property="Foreground" Value="{StaticResource GreenBrush}"/></DataTrigger>
+                                                            <DataTrigger Binding="{Binding Level}" Value="Warn"><Setter Property="Foreground" Value="{StaticResource AmberBrush}"/></DataTrigger>
+                                                            <DataTrigger Binding="{Binding Level}" Value="Error"><Setter Property="Foreground" Value="{StaticResource RedBrush}"/></DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </DockPanel>
+                </Border>
+            </Grid>
+
+            <!-- Loading overlay -->
+            <Border Grid.ColumnSpan="2" Background="#E60A0C16" Visibility="{Binding Loading, Converter={StaticResource B2V}}">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="320">
+                    <TextBlock Text="{Binding LoadText}" HorizontalAlignment="Center" Margin="0,0,0,14" Foreground="{StaticResource MutedBrush}"/>
+                    <ProgressBar Style="{StaticResource SmoothBar}" IsIndeterminate="False" Value="100">
+                        <ProgressBar.Triggers>
+                            <EventTrigger RoutedEvent="FrameworkElement.Loaded">
+                                <BeginStoryboard><Storyboard RepeatBehavior="Forever" AutoReverse="True">
+                                    <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0.3" To="1" Duration="0:0:0.8"/>
+                                </Storyboard></BeginStoryboard>
+                            </EventTrigger>
+                        </ProgressBar.Triggers>
+                    </ProgressBar>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

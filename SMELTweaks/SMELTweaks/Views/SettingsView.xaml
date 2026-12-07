@@ -1,0 +1,27 @@
+<UserControl x:Class="SMELTweaks.Views.SettingsView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:core="clr-namespace:SMELTweaks.Core" xmlns:vm="clr-namespace:SMELTweaks.ViewModels" xmlns:v="clr-namespace:SMELTweaks.Views" Style="{StaticResource Page}">
+  <StackPanel Margin="28,20,28,24">
+    <TextBlock Text="{Binding Title}" FontSize="26" FontWeight="SemiBold"/>
+    <TextBlock Text="{Binding Subtitle}" Foreground="{StaticResource MutedBrush}" Margin="0,4,0,16"/>
+    <Border Style="{StaticResource Card}" Padding="20">
+      <StackPanel>
+        <TextBlock Text="{Binding [accent], Source={x:Static core:Loc.I}}" FontWeight="SemiBold" Margin="0,0,0,10"/>
+        <ItemsControl ItemsSource="{Binding Accents}">
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Button Style="{StaticResource DotBtn}" Background="{Binding Brush}" ToolTip="{Binding Name}"
+                      Command="{Binding DataContext.SetAccentCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                      CommandParameter="{Binding Index}"/>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <TextBlock Text="{Binding [language], Source={x:Static core:Loc.I}}" FontWeight="SemiBold" Margin="0,20,0,10"/>
+        <StackPanel Orientation="Horizontal">
+          <RadioButton GroupName="lang" Style="{StaticResource SegBtn}" Content="Español" IsChecked="{Binding IsEs, Mode=TwoWay}"/>
+          <RadioButton GroupName="lang" Style="{StaticResource SegBtn}" Content="English" IsChecked="{Binding IsEn, Mode=TwoWay}"/>
+        </StackPanel>
+        <Button Style="{StaticResource Btn}" HorizontalAlignment="Left" Margin="0,22,0,0" Command="{Binding CreateRpCommand}" Content="{Binding [create_rp], Source={x:Static core:Loc.I}}"/>
+      </StackPanel>
+    </Border>
+  </StackPanel>
+</UserControl>

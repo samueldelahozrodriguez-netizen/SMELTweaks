@@ -216,7 +216,7 @@ public sealed class CleanTarget
 
 public static class CleanService
 {
-    static readonly EnumerationOptions Rec = new() { RecurseSubdirectories = true, IgnoreInaccessible = true, AttributesToSkip = FileAttributes.ReparsePoint };
+       static readonly System.IO.EnumerationOptions Rec = new() { RecurseSubdirectories = true, IgnoreInaccessible = true, AttributesToSkip = FileAttributes.ReparsePoint };
 
     public static long DirSize(string p)
     {

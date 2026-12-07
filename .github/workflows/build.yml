@@ -1,0 +1,22 @@
+name: Build SMELTweaks
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Publish
+        shell: bash
+        run: |
+          PROJ=$(find . -name SMELTweaks.csproj | head -n 1)
+          dotnet publish "$PROJ" -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SMELTweaks-exe
+          path: publish/SMELTweaks.exe

@@ -106,7 +106,7 @@ public static class Sh
         if (!p.WaitForExit(timeoutMs))
         {
             try { p.Kill(true); } catch { }
-            throw new TimeoutException($"Timeout: {file} {args}");
+                        throw new System.TimeoutException($"Timeout: {file} {args}");
         }
         return (p.ExitCode, (o.Result + e.Result).Trim());
     }
